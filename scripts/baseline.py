@@ -1,3 +1,5 @@
+﻿import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'src'))
 import time
 import numpy as np
 from scipy.optimize import differential_evolution

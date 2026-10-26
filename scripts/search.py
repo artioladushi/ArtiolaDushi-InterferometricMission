@@ -1,3 +1,5 @@
+﻿import sys, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / 'src'))
 import json
 import time
 import numpy as np
@@ -54,5 +56,5 @@ if __name__ == "__main__":
     print("my score:      ", best_s)
     print("official score:", official)
 
-    with open(f"best_solution_seed{seed}.json", "w") as fh:
+    with open(f"results/annealing_slow/best_solution_seed{seed}.json", "w") as fh:
         json.dump({"score": official, "x": x.tolist()}, fh)
