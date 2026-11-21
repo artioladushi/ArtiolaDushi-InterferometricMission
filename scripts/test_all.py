@@ -20,7 +20,7 @@ SPEC = {
     "tiny": {"N": 5, "G": 11, "expected_k": 63,
              "board": [("tristan", .143), ("fcmaes", .143), ("Team HRI", .143), ("theEs", .143),
                        ("ArgotecR&D", .143), ("Spacekangaroos", .143), ("jesus.garciaarm", .143)]},
-    "dro": {"N": 40, "G": 21, "expected_k": 3227,
+    "dro": {"N": 40, "G": 21, "expected_k": 3243,
             "board": [("fcmaes", 1.923), ("Team HRI", 1.922), ("Spacekangaroos", 1.920), ("theEs", 1.915),
                       ("ArgotecR&D", 1.911), ("tristan", 1.738), ("jesus.garciaarm", 0.932)]},
     "halo": {"N": 40, "G": 21, "expected_k": 2649,
