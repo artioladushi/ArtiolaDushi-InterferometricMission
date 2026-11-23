@@ -1,0 +1,12 @@
+name: spoc3
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - heyoka.py=3.2.0
+  - pygmo
+  - numpy
+  - scipy
+  - matplotlib
+  - pillow
+  - numba
