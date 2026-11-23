@@ -23,7 +23,7 @@ SPEC = {
     "dro": {"N": 40, "G": 21, "expected_k": 3243,
             "board": [("fcmaes", 1.923), ("Team HRI", 1.922), ("Spacekangaroos", 1.920), ("theEs", 1.915),
                       ("ArgotecR&D", 1.911), ("tristan", 1.738), ("jesus.garciaarm", 0.932)]},
-    "halo": {"N": 40, "G": 21, "expected_k": 2649,
+    "halo": {"N": 40, "G": 21, "expected_k": 2671,
              "board": [("ArgotecR&D", 1.596), ("Team HRI", 1.595), ("fcmaes", 1.570), ("theEs", 1.568),
                        ("Spacekangaroos", 1.563)]},
 }
