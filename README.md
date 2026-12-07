@@ -2,7 +2,6 @@
 
 Solutions for the three problems of the ESA challenge [SpOC 3: Interferometric Mission](https://optimize.esa.int/challenge/spoc-3-interferometric-mission) (`tiny-observatory-in-dro`, `large-observatory-in-dro`, `large-observatory-in-halo`), with a fast evaluator, a structure-exploiting search algorithm and a test suite. Course project for *Design and Analysis of Algorithms*. The solutions are run and verified locally against ESA's official evaluation code; nothing was submitted to the challenge website.
 
-> **Use of AI assistance.** An AI assistant (Claude) helped develop the code and this document. The author ran and verified everything against the official code and can explain every part.
 
 ## Results
 
@@ -75,7 +74,7 @@ The pool is a finite sample. A satellite is therefore also moved slightly in the
 | Pool construction | O(M) for M samples, vectorised |
 | Whole search | O(I·N) for I iterations |
 
-In practice a move takes about 16–22 µs for N = 40, against about 2 ms for the first numpy version.
+Measured (`python scripts/bench.py halo 3 500000`, N = 40, laptop): 500,000 annealing iterations take 22–27 s per run, including pool sampling and, on the first run, `numba` compilation, so at most about 50 µs per iteration; earlier measurements on a less loaded machine gave 16–22 µs per iteration. The first numpy version needed about 2 ms per iteration. The three benchmark seeds gave 1.4830, 1.4973 and 1.5021 (mean 1.4942, std 0.0081) on every run, so the search is reproducible.
 
 **Correctness of the counters.** After every operation `cnt[t,p,δ]` equals the number of ordered pairs with displacement δ, and `nz[t,p] = |{δ : cnt > 0}|`. Removing a satellite subtracts exactly the pairs it contributed and adding it adds them back. Two satellites in the same cell give displacement 0, which does not change the set. Over thousands of accepted and rejected moves the counters match the official `udp.fitness` to 10⁻¹⁶.
 
@@ -108,6 +107,19 @@ For DRO, annealing gave 1.8650 and three rounds of continuous moves 1.9102 → 1
 6. continuous moves never worsen an existing solution.
 
 The suite was itself tested by deliberately corrupting a velocity, a problem file, a value (NaN) and a satellite next to a cell boundary; every case makes it fail.
+
+## Comparison of approaches (halo)
+
+| Approach | Best score |
+|---|---|
+| Random search on the 240 raw variables | 0.0018 |
+| Differential evolution on the raw variables | 0.0054 |
+| Random subsets of the valid pool | 1.117 |
+| Annealing over the pool (500,000 iterations, 3 seeds) | 1.4830 – 1.5021 |
+| + continuous moves | 1.5758 |
+| + many seeds, then polish (final) | **1.6008** |
+
+Each step uses more of the structure of the problem: the pool removes impossible satellites, annealing optimizes the choice, and continuous moves reach positions the pool does not contain.
 
 ## Limitations
 
@@ -148,6 +160,8 @@ python scripts/polish_parallel.py halo 4 5 5000000 200 8            # continuous
 python scripts/bench.py halo 3 500000                               # timing
 python scripts/make_figures.py                                      # regenerate the figures
 ```
+
+> **Use of AI assistance.** An AI assistant (Claude) helped develop the code and this document. The author ran and verified everything against the official code and can explain every part.
 
 ## Licence
 
