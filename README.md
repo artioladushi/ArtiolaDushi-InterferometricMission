@@ -88,7 +88,7 @@ Measured (`python scripts/bench.py halo 3 500000`, N = 40, laptop): 500,000 anne
 | Long annealing with restarts | 1.54 – 1.5663 |
 | Continuous moves | 1.5711, then 1.5758 |
 | Parallel seeds from scratch with the full pipeline | k = 2655, 2655, 2665, 2671, later 2681 (1.5949) |
-| Eight more seeds (100–107) | k up to 2621; the best stays 2681 |
+| Eight more seeds (100–107) | k = 2603 to 2681 (two seeds reached 2675 and 2681); the saved best stays 2681 |
 | Polish from the 2681 solution (`polish_parallel.py`, seeds 200–207) | one seed reached 2685, another **2691** (**1.6008**); the other six stayed at 2681 |
 
 For DRO, annealing gave 1.8650 and three rounds of continuous moves 1.9102 → 1.9185 → 1.9197 (one seed); four parallel seeds gave k = 3227, 3231, 3235 and 3243 (**1.9292**). The seed has a large influence, which is why several seeds are run and only the best is kept. Tiny reaches its ceiling immediately.
